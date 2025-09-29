@@ -1,0 +1,254 @@
+/* --- Global Styles & Enhanced Theme --- */
+:root {
+  --primary-gradient: linear-gradient(45deg, #007BFF, #673AB7);
+  --primary-color-start: #007BFF;
+  --bot-bg: #F1F3F4;
+  --user-bg-gradient: linear-gradient(45deg, #007BFF, #3f51b5);
+  --user-text: #ffffff;
+  --bg-color: #ffffff;
+  --border-radius: 15px;
+  --shadow-color: rgba(103, 58, 183, 0.25);
+  --smooth-bezier: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #F8F9FA; /* Slightly off-white background */
+}
+
+/* --- Keyframe Animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Enhanced Chatbot Icon --- */
+.chatbot-icon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background: var(--primary-gradient);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 5px 20px var(--shadow-color);
+  transition: all 0.4s var(--smooth-bezier);
+  z-index: 999;
+  animation: popIn 0.5s ease-out 0.2s backwards;
+}
+
+.chatbot-icon:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+/* Smooth icon cross-fade */
+.chatbot-icon svg {
+  position: absolute;
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.chatbot-icon .chat-bubble-icon {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+.chatbot-icon.open .chat-bubble-icon {
+  transform: scale(0) rotate(-90deg);
+  opacity: 0;
+}
+
+.chatbot-icon .close-icon {
+  transform: scale(0) rotate(90deg);
+  opacity: 0;
+}
+.chatbot-icon.open .close-icon {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+/* --- Enhanced Chat Window --- */
+.chat-window {
+  position: fixed;
+  bottom: 100px;
+  right: 25px;
+  width: 370px;
+  height: 550px;
+  background-color: var(--bg-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.4s var(--smooth-bezier), opacity 0.3s ease-out;
+  transform-origin: bottom right;
+  z-index: 1000;
+}
+
+/* Open/Close Animation */
+.chat-window.closed {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chat-window.open {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* --- Enhanced Chat Header --- */
+.chat-header {
+  background: var(--primary-gradient);
+  color: white;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* --- Polished Messages Area --- */
+.chat-messages {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Custom Scrollbar */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+.message {
+  padding: 12px 18px;
+  border-radius: 20px;
+  max-width: 85%;
+  animation: fadeIn 0.5s ease-in-out;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.message.bot {
+  background-color: var(--bot-bg);
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+.message.user {
+  background: var(--user-bg-gradient);
+  color: var(--user-text);
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+}
+
+/* --- Interactive Options / Buttons --- */
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    animation: fadeIn 0.5s 0.2s backwards; /* Delayed animation */
+}
+
+.option-button {
+    background-color: #fff;
+    border: 1px solid var(--primary-color-start);
+    color: var(--primary-color-start);
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.option-button:hover {
+    background: var(--primary-color-start);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+/* --- Refined Input Area --- */
+.chat-input-container {
+  display: flex;
+  padding: 15px 20px;
+  border-top: 1px solid #e9ecef;
+  background-color: #fff;
+}
+
+.chat-input {
+  flex-grow: 1;
+  border: 1px solid #ced4da;
+  border-radius: 20px;
+  padding: 12px 18px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.chat-input:focus {
+  border-color: var(--primary-color-start);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.send-button {
+  background: var(--primary-gradient);
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.send-button:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
